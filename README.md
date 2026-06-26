@@ -13,7 +13,10 @@ The dataset contains records from various gauging stations in Sri Lanka with the
 - `Water_Level_Xt`: **Target Variable**. River water level (mm) at time `t + 12 hours`.
 
 ## Methodology & Pipeline
-The core of this project is built using a highly rigorous Data Science pipeline implemented in `forecasting_model.ipynb`:
+The core of this project is built using a highly rigorous Data Science pipeline implemented in `forecasting_model_final_report.ipynb`:
+
+![Pairplot of Variables](images/pairplot.png)
+
 
 1. **Domain-Aware Data Cleaning:** 
    - **Hardware Failures**: Dropped physically impossible sensor readings (e.g., `-3.27 mm` followed immediately by `NaN`).
@@ -32,7 +35,10 @@ The core of this project is built using a highly rigorous Data Science pipeline 
    - Utilized `scikit-learn` for generating the final predictions on 100% of the training data.
 
 ## Results & Evaluation Metrics
-The model was evaluated using an 80/20 sequential Train/Validation split to prevent data leakage and check for generalizability.
+The model was evaluated using repeated 80/20 Stratified splits to prevent data leakage and ensure robust evaluation across different water level strata.
+
+![Final Prediction Line](images/final_prediction.png)
+
 
 - **Training MSE:** `0.1265`
 - **Validation MSE:** `0.0269`
@@ -42,4 +48,4 @@ Because the validation MSE outperformed the training MSE, it mathematically prov
 Diagnostic plots indicate that while the linear model forms an excellent baseline, future iterations of this project could benefit from non-linear machine learning algorithms (e.g., Random Forests) to better capture the extreme, rapid-drop phases of flood events.
 
 ## Usage
-Run the `forecasting_model.ipynb` notebook from top to bottom. The final cell will generate `sri-lanka-river-water-level-forecasting-challenge/submission.csv`, which is formatted for direct submission to the Kaggle leaderboard.
+Run the `forecasting_model_final_report.ipynb` notebook from top to bottom. The final cell will generate `submission.csv`, which is formatted for direct submission to the Kaggle leaderboard.
